@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary px-3">
+<span class="navbar-brand">💳 Smart Bank</span>
+<a href="/logout" class="btn btn-light">Logout</a>
+</nav>
+
+<div class="container mt-4">
+
+<!-- BALANCE -->
+<div class="card text-center mb-4 shadow">
+<div class="card-body">
+<h4>Your Balance</h4>
+<h2 class="text-success">₹{{balance}}</h2>
+</div>
+</div>
+
+<div class="row">
+
+<!-- DEPOSIT -->
+<div class="col-md-4">
+<div class="card p-3 shadow">
+<h5>💰 Deposit Money</h5>
+<form method="post">
+<label>Enter Amount</label>
+<input class="form-control mb-2" name="amount" placeholder="e.g. 1000" required>
+<button name="action" value="deposit" class="btn btn-success w-100">Deposit</button>
+</form>
+</div>
+</div>
+
+<!-- WITHDRAW -->
+<div class="col-md-4">
+<div class="card p-3 shadow">
+<h5>🏧 Withdraw Money</h5>
+<form method="post">
+<label>Enter Amount</label>
+<input class="form-control mb-2" name="amount" placeholder="e.g. 500" required>
+<button name="action" value="withdraw" class="btn btn-danger w-100">Withdraw</button>
+</form>
+</div>
+</div>
+
+<!-- TRANSFER -->
+<div class="col-md-4">
+<div class="card p-3 shadow">
+<h5>💸 Send Money</h5>
+<form method="post">
+<label>Receiver Username</label>
+<input class="form-control mb-2" name="receiver" placeholder="e.g. rahul" required>
+
+<label>Amount</label>
+<input class="form-control mb-2" name="amount" placeholder="e.g. 1000" required>
+
+<button name="action" value="transfer" class="btn btn-primary w-100">Send</button>
+</form>
+</div>
+</div>
+
+</div>
+
+<div class="row mt-4">
+
+<!-- REQUEST -->
+<div class="col-md-6">
+<div class="card p-3 shadow">
+<h5>📩 Request Money</h5>
+<form method="post" action="/request_money">
+<label>Request From (Username)</label>
+<input class="form-control mb-2" name="receiver" placeholder="e.g. deepak" required>
+
+<label>Amount</label>
+<input class="form-control mb-2" name="amount" placeholder="e.g. 500" required>
+
+<button class="btn btn-warning w-100">Send Request</button>
+</form>
+</div>
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="col-md-6">
+<div class="card p-3 shadow">
+<h5>⚙️ Account Actions</h5>
+
+<a href="/requests" class="btn btn-info w-100 mb-2">View Requests</a>
+<a href="/change_password" class="btn btn-warning w-100 mb-2">Change Password</a>
+<a href="/profile" class="btn btn-secondary w-100 mb-2">Profile</a>
+<a href="/delete" class="btn btn-danger w-100">Delete Account</a>
+
+</div>
+</div>
+
+</div>
+
+<!-- TRANSACTIONS -->
+<div class="card mt-4 shadow">
+<div class="card-body">
+<h5>📊 Transaction History</h5>
+<ul class="list-group">
+{% for t in transactions %}
+<li class="list-group-item">{{t}}</li>
+{% endfor %}
+</ul>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
